@@ -1,12 +1,15 @@
 
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: #202b30;
+  background: #f4f6f5;
 }
 
 * {
@@ -17,15 +20,16 @@
 
 html {
   min-width: 320px;
+  min-height: 100%;
   scroll-behavior: smooth;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
-  background: #F4F6F5;
-  color: #26332F;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', Arial, sans-serif;
+  color: #202b30;
+  background: #f4f6f5;
 }
 
 button,
@@ -42,8 +46,12 @@ button {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 2px solid #547F95;
+  outline: 2px solid #456f84;
   outline-offset: 3px;
+}
+
+a {
+  color: inherit;
 }
 
 #root {
