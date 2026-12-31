@@ -703,3 +703,498 @@
   .weather-scene *, .weather-scene { animation: none !important; transition: none !important; }
   .weather-scene__rain-drop, .weather-scene__snowflake { display: none; }
 }
+
+
+
+/* =========================================
+   SKYWEAVE - CONTINUOUS WEATHER ANIMATIONS
+========================================= */
+
+/* FULL SCREEN BACKGROUND */
+
+.weather-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: background 1.5s ease;
+  background: #F4F6F5;
+}
+
+.weather-scene__ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+.sidebar,
+.main-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   SUNNY MODE
+========================================= */
+
+.weather-scene--sunny {
+  background: linear-gradient(
+    135deg,
+    #f8f8ef,
+    #edf4ef,
+    #eaf1f1
+  );
+}
+
+.weather-scene--sunny .weather-scene__ambient {
+  background:
+    radial-gradient(
+      ellipse at 85% 12%,
+      rgba(241, 198, 102, 0.23),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 75% 70%,
+      rgba(121, 169, 193, 0.10),
+      transparent 50%
+    );
+}
+
+.weather-scene__sun-wrap {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: 30px;
+  right: 7%;
+  display: grid;
+  place-items: center;
+  opacity: 0.8;
+  animation: skyweave-sun-float 8s ease-in-out infinite;
+}
+
+.weather-scene__sun-disc {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fff9e5,
+    #edc66d 68%,
+    #e6b44e
+  );
+
+  box-shadow:
+    0 0 45px rgba(232, 185, 87, 0.35),
+    0 0 110px rgba(232, 185, 87, 0.18);
+}
+
+.weather-scene__sun-rays {
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+
+  background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 12deg,
+    rgba(233, 190, 91, 0.25) 13deg 15deg,
+    transparent 16deg 30deg
+  );
+
+  mask-image: radial-gradient(
+    circle,
+    transparent 0 40%,
+    black 58% 76%,
+    transparent 82%
+  );
+
+  animation: skyweave-rays 35s linear infinite;
+}
+
+@keyframes skyweave-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes skyweave-sun-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(12px);
+  }
+}
+
+/* =========================================
+   MOVING CLOUDS
+========================================= */
+
+.weather-scene__cloud-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.weather-scene__cloud {
+  position: absolute;
+  width: 190px;
+  height: 58px;
+  border-radius: 60px;
+
+  background: rgba(255, 255, 255, 0.55);
+
+  filter: blur(4px);
+  will-change: transform;
+}
+
+.weather-scene__cloud::before,
+.weather-scene__cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.weather-scene__cloud::before {
+  width: 95px;
+  height: 95px;
+  left: 28px;
+  bottom: 0;
+}
+
+.weather-scene__cloud::after {
+  width: 75px;
+  height: 75px;
+  right: 25px;
+  bottom: 0;
+}
+
+.cloud-one {
+  top: 13%;
+  left: -230px;
+  animation: skyweave-cloud-drift 75s linear infinite;
+}
+
+.cloud-two {
+  top: 36%;
+  left: -270px;
+  transform: scale(1.3);
+  opacity: 0.6;
+  animation: skyweave-cloud-drift 100s linear infinite;
+  animation-delay: -30s;
+}
+
+.cloud-three {
+  top: 66%;
+  left: -210px;
+  transform: scale(0.85);
+  opacity: 0.5;
+  animation: skyweave-cloud-drift 90s linear infinite;
+  animation-delay: -50s;
+}
+
+.cloud-four {
+  top: 82%;
+  left: -250px;
+  transform: scale(1.1);
+  opacity: 0.35;
+  animation: skyweave-cloud-drift 115s linear infinite;
+  animation-delay: -65s;
+}
+
+@keyframes skyweave-cloud-drift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(100vw + 550px));
+  }
+}
+
+/* =========================================
+   DRIZZLE
+========================================= */
+
+.weather-scene--drizzle {
+  background: linear-gradient(
+    180deg,
+    #edf3f4,
+    #e5edef,
+    #f1f4f2
+  );
+}
+
+.weather-scene--drizzle .weather-scene__ambient {
+  background: rgba(121, 169, 193, 0.06);
+}
+
+/* =========================================
+   RAIN MODE
+========================================= */
+
+.weather-scene--rain {
+  background: linear-gradient(
+    180deg,
+    #e7eff2 0%,
+    #dfe9ed 55%,
+    #edf2f2 100%
+  );
+}
+
+.weather-scene--rain .weather-scene__ambient {
+  background:
+    radial-gradient(
+      ellipse at 85% 12%,
+      rgba(121, 169, 193, 0.23),
+      transparent 48%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(92, 131, 148, 0.06),
+      transparent
+    );
+}
+
+.weather-scene--rain .weather-scene__cloud {
+  background: rgba(110, 133, 145, 0.28);
+}
+
+/* =========================================
+   HEAVY RAIN
+========================================= */
+
+.weather-scene--heavy-rain {
+  background: linear-gradient(
+    180deg,
+    #d7e2e6,
+    #cad9df,
+    #e3ebec
+  );
+}
+
+.weather-scene--heavy-rain .weather-scene__cloud {
+  background: rgba(79, 101, 114, 0.35);
+}
+
+.weather-scene--heavy-rain .weather-scene__rain-drop {
+  background: linear-gradient(
+    transparent,
+    rgba(56, 119, 154, 0.80)
+  );
+}
+
+/* RAIN LAYER */
+
+.weather-scene__rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.weather-scene__rain-drop {
+  position: absolute;
+  left: var(--drop-left);
+  top: -15vh;
+
+  display: block;
+  width: 2px;
+  height: var(--drop-height);
+
+  border-radius: 5px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(73, 142, 177, 0.70)
+  );
+
+  opacity: var(--drop-opacity);
+
+  transform: rotate(var(--drop-angle));
+
+  animation-name: skyweave-rain-fall;
+  animation-duration: var(--drop-duration);
+  animation-delay: var(--drop-delay);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+
+  will-change: transform;
+}
+
+@keyframes skyweave-rain-fall {
+  from {
+    transform: translate3d(0, -15vh, 0) rotate(8deg);
+  }
+
+  to {
+    transform: translate3d(-45px, 115vh, 0) rotate(8deg);
+  }
+}
+
+/* =========================================
+   STORM MODE
+========================================= */
+
+.weather-scene--storm {
+  background: linear-gradient(
+    180deg,
+    #cbd8de,
+    #b9cbd3,
+    #dce5e8
+  );
+}
+
+.weather-scene--storm .weather-scene__cloud {
+  background: rgba(66, 85, 99, 0.42);
+}
+
+.weather-scene__storm-flash {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  animation: skyweave-lightning 9s infinite;
+}
+
+@keyframes skyweave-lightning {
+  0%, 87%, 91%, 100% {
+    background: rgba(255, 255, 255, 0);
+  }
+
+  88%, 89% {
+    background: rgba(255, 255, 255, 0.30);
+  }
+}
+
+/* =========================================
+   SNOWFALL
+========================================= */
+
+.weather-scene--snow {
+  background: linear-gradient(
+    150deg,
+    #eff4f6,
+    #e3edf1,
+    #f7f8f6
+  );
+}
+
+.weather-scene__snow {
+  position: absolute;
+  inset: 0;
+}
+
+.weather-scene__snowflake {
+  position: absolute;
+  top: -20px;
+  display: block;
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.95);
+
+  box-shadow: 0 0 9px rgba(255,255,255,0.8);
+
+  animation: skyweave-snow-fall linear infinite;
+  will-change: transform;
+}
+
+@keyframes skyweave-snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+
+  50% {
+    transform: translate3d(35px, 50vh, 0);
+  }
+
+  100% {
+    transform: translate3d(-20px, 110vh, 0);
+  }
+}
+
+/* =========================================
+   FOG
+========================================= */
+
+.weather-scene--fog {
+  background: linear-gradient(
+    150deg,
+    #e9eeee,
+    #dce4e5,
+    #f1f3f1
+  );
+}
+
+.weather-scene__mist {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.42);
+  filter: blur(35px);
+}
+
+.mist-one {
+  top: 20%;
+  animation: skyweave-mist 35s ease-in-out infinite alternate;
+}
+
+.mist-two {
+  top: 50%;
+  opacity: 0.6;
+  animation: skyweave-mist 45s ease-in-out infinite alternate-reverse;
+}
+
+.mist-three {
+  top: 72%;
+  opacity: 0.5;
+  animation: skyweave-mist 55s ease-in-out infinite alternate;
+}
+
+@keyframes skyweave-mist {
+  from {
+    transform: translateX(-8%);
+  }
+
+  to {
+    transform: translateX(8%);
+  }
+}
+
+/* NIGHT */
+
+.weather-scene--night {
+  background: linear-gradient(
+    140deg,
+    #dce5eb,
+    #e9eef1,
+    #f2f4f3
+  );
+}
+
+/* =========================================
+   ACCESSIBILITY AND PERFORMANCE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-scene *,
+  .weather-scene {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .weather-scene__rain-drop,
+  .weather-scene__snowflake {
+    display: none;
+  }
+}
