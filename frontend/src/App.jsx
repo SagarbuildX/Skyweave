@@ -1,4 +1,6 @@
 
+import WeatherBackground from "./components/WeatherBackground";
+
 import { useEffect, useState } from "react";
 
 import {
