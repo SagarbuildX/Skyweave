@@ -321,6 +321,12 @@ function App() {
   return (
     <div className="app-shell">
 
+    <WeatherBackground
+  weatherCode={current?.weather_code}
+  isDay={current?.is_day ?? 1}
+/>
+
+
       {/* SIDEBAR */}
 
       <aside className="sidebar">
