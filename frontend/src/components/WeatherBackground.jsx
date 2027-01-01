@@ -1,17 +1,19 @@
 
-const rainDrops = Array.from({ length: 38 }, (_, i) => ({
+const rainParticles = Array.from({ length: 90 }, (_, i) => ({
   id: i,
-  left: `${(i * 37) % 100}%`,
-  delay: `${-((i * 7) % 20) / 3}s`,
-  duration: `${0.8 + (i % 5) * 0.16}s`,
-  opacity: 0.22 + (i % 4) * 0.09
+  left: `${(i * 37.71) % 100}%`,
+  delay: `${-((i * 13) % 90) / 10}s`,
+  duration: `${0.65 + (i % 7) * 0.13}s`,
+  height: `${16 + (i % 5) * 7}px`,
+  opacity: 0.35 + (i % 5) * 0.10,
+  angle: `${7 + (i % 6)}deg`
 }));
 
-const snowFlakes = Array.from({ length: 30 }, (_, i) => ({
+const snowParticles = Array.from({ length: 35 }, (_, i) => ({
   id: i,
-  left: `${(i * 41) % 100}%`,
-  delay: `${-((i * 5) % 18) / 2}s`,
-  duration: `${6 + (i % 6) * 2}s`,
+  left: `${(i * 41.3) % 100}%`,
+  delay: `${-((i * 7) % 80) / 5}s`,
+  duration: `${7 + (i % 6) * 2}s`,
   size: `${3 + (i % 4) * 2}px`
 }));
 
@@ -30,8 +32,16 @@ function getWeatherScene(code, isDay) {
 
   if ([45, 48].includes(value)) return "fog";
 
-  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(value)) {
+  if ([51, 53, 55, 56, 57].includes(value)) {
+    return "drizzle";
+  }
+
+  if ([61, 63, 66, 80, 81].includes(value)) {
     return "rain";
+  }
+
+  if ([65, 67, 82].includes(value)) {
+    return "heavy-rain";
   }
 
   if ([71, 73, 75, 77, 85, 86].includes(value)) {
@@ -49,19 +59,34 @@ export default function WeatherBackground({
   weatherCode,
   isDay = 1
 }) {
-  const scene = getWeatherScene(weatherCode, Number(isDay));
+  const scene = getWeatherScene(
+    weatherCode,
+    Number(isDay)
+  );
 
-  const showSun = ["sunny", "partly-cloudy"].includes(scene);
+  const showSun = [
+    "sunny",
+    "partly-cloudy"
+  ].includes(scene);
 
   const showClouds = [
     "partly-cloudy",
     "cloudy",
+    "drizzle",
     "rain",
+    "heavy-rain",
     "storm",
     "fog"
   ].includes(scene);
 
-  const showRain = ["rain", "storm"].includes(scene);
+  const rainCount = {
+    drizzle: 25,
+    rain: 60,
+    "heavy-rain": 90,
+    storm: 90
+  }[scene] || 0;
+
+  const showSnow = scene === "snow";
 
   return (
     <div
@@ -69,9 +94,11 @@ export default function WeatherBackground({
       aria-hidden="true"
     >
 
+      {/* ATMOSPHERIC LIGHT */}
+
       <div className="weather-scene__ambient" />
 
-      {/* SUN AND RAYS */}
+      {/* SUN AND ROTATING RAYS */}
 
       {showSun && (
         <div className="weather-scene__sun-wrap">
@@ -94,23 +121,27 @@ export default function WeatherBackground({
 
           <div className="weather-scene__cloud cloud-three" />
 
+          <div className="weather-scene__cloud cloud-four" />
+
         </div>
       )}
 
-      {/* RAIN */}
+      {/* CONTINUOUS RAIN */}
 
-      {showRain && (
+      {rainCount > 0 && (
         <div className="weather-scene__rain">
 
-          {rainDrops.map((drop) => (
+          {rainParticles.slice(0, rainCount).map((drop) => (
             <span
               key={drop.id}
               className="weather-scene__rain-drop"
               style={{
-                left: drop.left,
-                animationDelay: drop.delay,
-                animationDuration: drop.duration,
-                opacity: drop.opacity
+                "--drop-left": drop.left,
+                "--drop-delay": drop.delay,
+                "--drop-duration": drop.duration,
+                "--drop-height": drop.height,
+                "--drop-opacity": drop.opacity,
+                "--drop-angle": drop.angle
               }}
             />
           ))}
@@ -118,12 +149,12 @@ export default function WeatherBackground({
         </div>
       )}
 
-      {/* SNOW */}
+      {/* CONTINUOUS SNOWFALL */}
 
-      {scene === "snow" && (
+      {showSnow && (
         <div className="weather-scene__snow">
 
-          {snowFlakes.map((flake) => (
+          {snowParticles.map((flake) => (
             <span
               key={flake.id}
               className="weather-scene__snowflake"
@@ -140,21 +171,19 @@ export default function WeatherBackground({
         </div>
       )}
 
-      {/* FOG */}
+      {/* MOVING FOG */}
 
       {scene === "fog" && (
         <div className="weather-scene__fog">
 
           <div className="weather-scene__mist mist-one" />
-
           <div className="weather-scene__mist mist-two" />
-
           <div className="weather-scene__mist mist-three" />
 
         </div>
       )}
 
-      {/* THUNDERSTORM LIGHT */}
+      {/* SUBTLE LIGHTNING */}
 
       {scene === "storm" && (
         <div className="weather-scene__storm-flash" />
